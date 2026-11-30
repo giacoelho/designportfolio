@@ -1,0 +1,188 @@
+// Client for the encrypted portfolio: password gate, decryption, routing and image loading.
+(() => {
+  const cfg = window.SITE;
+  const STORE_KEY = `giadesign:key:${cfg.salt}`;
+  const gate = document.getElementById('gate');
+  const app = document.getElementById('app');
+  const form = gate.querySelector('form');
+  const input = form.querySelector('input[type=password]');
+  const button = form.querySelector('button');
+  const error = form.querySelector('.gate-error');
+
+  const b64ToBytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const bytesToB64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+
+  let key = null;
+  let site = null;
+
+  async function deriveKey(password) {
+    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: b64ToBytes(cfg.salt), iterations: cfg.iterations },
+      material,
+      { name: 'AES-GCM', length: 256 },
+      true,
+      ['decrypt'],
+    );
+  }
+
+  async function decrypt(buffer, k = key) {
+    const bytes = new Uint8Array(buffer);
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, k, bytes.slice(12));
+  }
+
+  let contentBuffer = null;
+  async function loadContent(k) {
+    contentBuffer ||= await fetch(cfg.content).then((r) => {
+      if (!r.ok) throw new Error(`content ${r.status}`);
+      return r.arrayBuffer();
+    });
+    const plain = await decrypt(contentBuffer, k);
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  async function tryStoredKey() {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return false;
+    try {
+      const k = await crypto.subtle.importKey('raw', b64ToBytes(raw), 'AES-GCM', true, ['decrypt']);
+      site = await loadContent(k);
+      key = k;
+      return true;
+    } catch {
+      localStorage.removeItem(STORE_KEY);
+      return false;
+    }
+  }
+
+  function showGate() {
+    document.body.classList.add('locked');
+    gate.hidden = false;
+    input.focus();
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    error.hidden = true;
+    button.disabled = true;
+    button.textContent = 'Unlocking…';
+    try {
+      const k = await deriveKey(input.value);
+      site = await loadContent(k);
+      key = k;
+      try {
+        localStorage.setItem(STORE_KEY, bytesToB64(await crypto.subtle.exportKey('raw', k)));
+      } catch {}
+      gate.hidden = true;
+      document.body.classList.remove('locked');
+      start();
+    } catch (err) {
+      if (!(err instanceof DOMException)) console.error(err);
+      error.hidden = false;
+      input.select();
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Enter';
+    }
+  });
+
+  // ---- Encrypted image loading ----
+  const blobCache = new Map();
+  function loadBlobUrl(src, mime) {
+    if (!blobCache.has(src)) {
+      blobCache.set(
+        src,
+        fetch(src)
+          .then((r) => r.arrayBuffer())
+          .then((buf) => decrypt(buf))
+          .then((plain) => URL.createObjectURL(new Blob([plain], { type: mime }))),
+      );
+    }
+    return blobCache.get(src);
+  }
+
+  async function reveal(el) {
+    try {
+      const url = await loadBlobUrl(el.dataset.enc, el.dataset.mime);
+      if (el.tagName === 'IMG') {
+        el.src = url;
+      } else {
+        el.style.backgroundImage = `url("${url}")`;
+      }
+      el.classList.add('loaded');
+    } catch (err) {
+      console.error('image failed', el.dataset.enc, err);
+    }
+  }
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          io.unobserve(entry.target);
+          reveal(entry.target);
+        }
+      }
+    },
+    { rootMargin: '1200px 0px' },
+  );
+
+  function hydrateImages(root) {
+    for (const el of root.querySelectorAll('[data-enc]')) {
+      if (el.hasAttribute('data-eager') || el.classList.contains('enc-bg')) reveal(el);
+      else io.observe(el);
+    }
+  }
+
+  // ---- Page behaviours ----
+  function wire(root) {
+    const side = root.querySelector('.side');
+    const burger = root.querySelector('.side-burger');
+    if (side && burger) {
+      burger.addEventListener('click', () => {
+        const open = side.classList.toggle('open');
+        burger.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
+      });
+    }
+    for (const f of root.querySelectorAll('form.contact')) {
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = new FormData(f);
+        const { email, greeting, signoff } = f.dataset;
+        const subject = `Portfolio inquiry from ${d.get('name')}`;
+        const body = `${greeting}\n\n${d.get('message')}\n\n${signoff}\n${d.get('name')}\n${d.get('email')}`;
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+    }
+  }
+
+  // ---- Router ----
+  function currentRoute() {
+    const path = decodeURIComponent(location.hash.replace(/^#/, '')) || '/';
+    return site.routes[path] ? path : '/';
+  }
+
+  let lastRoute = null;
+  function render() {
+    const route = currentRoute();
+    const page = site.routes[route];
+    document.body.classList.remove('menu-open');
+    app.innerHTML = page.html;
+    document.title = page.title;
+    hydrateImages(app);
+    wire(app);
+    if (route !== lastRoute) window.scrollTo(0, 0);
+    lastRoute = route;
+  }
+
+  function start() {
+    window.addEventListener('hashchange', render);
+    render();
+  }
+
+  (async () => {
+    if (await tryStoredKey()) start();
+    else showGate();
+  })();
+})();
