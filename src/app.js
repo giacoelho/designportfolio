@@ -164,6 +164,8 @@
 
   function wire(root) {
     buildCaseStudyNav(root, currentRoute());
+    // The home page is named "Design" in the source data; label it "Work" in the navigation.
+    for (const a of root.querySelectorAll('.side-nav a[href="#/"], .cs-links a[href="#/"]')) a.textContent = 'Work';
     const side = root.querySelector('.side');
     const burger = root.querySelector('.side-burger');
     if (side && burger) {
