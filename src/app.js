@@ -135,7 +135,35 @@
   }
 
   // ---- Page behaviours ----
+  // Case study pages ship with only a small name link; give them the same top-level
+  // navigation as the main pages: a fixed bar on desktop, a hamburger overlay on mobile.
+  function buildCaseStudyNav(root, route) {
+    const old = root.querySelector('.cs-nav');
+    if (!old) return;
+    const home = new DOMParser().parseFromString(site.routes['/'].html, 'text/html');
+    const brand = home.querySelector('.side-brand')?.textContent || '';
+    const links = [...home.querySelectorAll('.side-nav a')]
+      .map((a) => `<a href="${a.getAttribute('href')}">${a.innerHTML}</a>`)
+      .join('');
+    const bar = document.createElement('header');
+    bar.className = 'cs-nav';
+    bar.innerHTML = `<a class="cs-brand" href="#/">${brand}</a>
+      <button class="cs-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="cs-menu"><span></span><span></span><span></span></button>
+      <nav class="cs-links" id="cs-menu" aria-label="Main">${links}</nav>`;
+    const burger = bar.querySelector('.cs-burger');
+    const setOpen = (open) => {
+      bar.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('menu-open', open);
+    };
+    burger.addEventListener('click', () => setOpen(!bar.classList.contains('open')));
+    bar.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+    bar.querySelector('.cs-links').addEventListener('click', (e) => e.target.closest('a') && setOpen(false));
+    old.replaceWith(bar);
+  }
+
   function wire(root) {
+    buildCaseStudyNav(root, currentRoute());
     const side = root.querySelector('.side');
     const burger = root.querySelector('.side-burger');
     if (side && burger) {

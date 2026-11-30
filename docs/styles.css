@@ -568,28 +568,46 @@ img.enc.loaded,
 }
 
 .cs-nav {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
-  z-index: 5;
-  padding: 32px var(--gutter);
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 var(--gutter);
+  background: var(--side-bg);
 }
 
-.cs-nav a {
-  display: flex;
-  flex-direction: column;
+.cs-brand {
   color: #fff;
   text-decoration: none;
-  font-size: 13px;
-  line-height: 1.25;
+  font: 500 18px/1 var(--heading);
+  letter-spacing: 0.04em;
 }
 
-.cs-nav strong {
-  font-weight: 600;
+.cs-links {
+  display: flex;
+  gap: 32px;
 }
 
-.cs-nav em {
-  font-size: 11px;
+.cs-links a {
+  color: #c7ccd0;
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+
+.cs-links a:hover,
+.cs-links a:focus-visible {
+  color: #fff;
+}
+
+.cs-burger {
+  display: none;
 }
 
 .hero {
@@ -744,6 +762,65 @@ img.enc.loaded,
 }
 
 @media (max-width: 860px) {
+  .cs-burger {
+    display: grid;
+    align-content: center;
+    gap: 4px;
+    width: 44px;
+    height: 44px;
+    padding: 0 11px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cs-burger span {
+    display: block;
+    height: 2px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+
+  .cs-nav.open .cs-burger span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .cs-nav.open .cs-burger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .cs-nav.open .cs-burger span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .cs-brand {
+    position: relative;
+    z-index: 2;
+  }
+
+  .cs-links {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: var(--side-bg);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .cs-links a {
+    font-size: 24px;
+  }
+
+  .cs-nav.open .cs-links {
+    display: flex;
+  }
+
   .pf {
     flex-direction: column;
   }
