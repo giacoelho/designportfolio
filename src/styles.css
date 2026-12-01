@@ -504,7 +504,7 @@ img.enc.loaded,
 }
 
 .cs .grid {
-  max-width: 1440px;
+  max-width: var(--cs-max, 1120px);
   margin: 0 auto;
   padding: 0 var(--gutter);
   column-gap: 32px;
@@ -694,7 +694,7 @@ img.enc.loaded,
 }
 
 .related {
-  max-width: 1440px;
+  max-width: var(--cs-max, 1120px);
   margin: 0 auto;
   padding: 60px var(--gutter) 90px;
   text-align: center;
@@ -997,7 +997,7 @@ img.enc.loaded,
   gap: 48px;
   align-items: center;
   padding: 130px var(--gutter) 72px;
-  max-width: 1280px;
+  max-width: var(--cs-max, 1120px);
   margin: 0 auto;
 }
 
