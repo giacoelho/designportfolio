@@ -989,3 +989,22 @@ img.enc.loaded,
     font-size: 20px;
   }
 }
+
+.partner-band {
+  padding: 18px var(--gutter);
+  text-align: center;
+  background: #f1f7fb;
+  border-bottom: 1px solid #d3e4ef;
+}
+
+.partner-band p {
+  margin: 0 auto;
+  max-width: 960px;
+  font: 500 clamp(15px, 1.5vw, 18px) / 1.4 var(--heading);
+  color: #3c4a54;
+}
+
+.partner-band strong {
+  font-weight: 700;
+  color: #1f2d36;
+}
