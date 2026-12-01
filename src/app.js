@@ -211,10 +211,14 @@
   }
 
   let layoutTimer = null;
-  window.addEventListener('resize', () => {
+  const relayout = () => {
     clearTimeout(layoutTimer);
     layoutTimer = setTimeout(() => layoutSingleColumnText(app), 150);
-  });
+  };
+  window.addEventListener('resize', relayout);
+  window.addEventListener('load', relayout);
+  // Line counts depend on the web font, so measure again once it has loaded.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 
   // ---- Router ----
   function currentRoute() {

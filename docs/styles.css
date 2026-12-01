@@ -1220,12 +1220,13 @@ img.enc.loaded,
   widows: 2;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .cs .rt-measure {
     max-width: none;
   }
 
   .cs .rt-flow {
     column-count: 1;
+    column-gap: 0;
   }
 }
