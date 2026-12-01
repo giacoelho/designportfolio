@@ -504,7 +504,7 @@ img.enc.loaded,
 }
 
 .cs .grid {
-  max-width: var(--cs-max, 1120px);
+  max-width: var(--cs-max, 1240px);
   margin: 0 auto;
   padding: 0 var(--gutter);
   column-gap: 32px;
@@ -694,7 +694,7 @@ img.enc.loaded,
 }
 
 .related {
-  max-width: var(--cs-max, 1120px);
+  max-width: var(--cs-max, 1240px);
   margin: 0 auto;
   padding: 60px var(--gutter) 90px;
   text-align: center;
@@ -997,7 +997,7 @@ img.enc.loaded,
   gap: 48px;
   align-items: center;
   padding: 130px var(--gutter) 72px;
-  max-width: var(--cs-max, 1120px);
+  max-width: var(--cs-max, 1240px);
   margin: 0 auto;
 }
 
@@ -1202,5 +1202,30 @@ img.enc.loaded,
 
   .cs .sec-header .cell-title {
     padding-top: 28px;
+  }
+}
+
+/* Single-column text: a narrow readable measure, or two balanced columns when it runs long */
+.cs .rt-measure {
+  max-width: 560px;
+}
+
+.cs .rt-flow {
+  column-count: 2;
+  column-gap: 64px;
+}
+
+.cs .rt-flow p {
+  orphans: 2;
+  widows: 2;
+}
+
+@media (max-width: 860px) {
+  .cs .rt-measure {
+    max-width: none;
+  }
+
+  .cs .rt-flow {
+    column-count: 1;
   }
 }

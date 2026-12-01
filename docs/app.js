@@ -187,6 +187,35 @@
     }
   }
 
+  // Single-column text: keep it to a readable measure. If it runs to four or more lines at that
+  // measure, flow it into two balanced columns instead (never fewer than two lines per column).
+  const MEASURE = 560;
+  function layoutSingleColumnText(root) {
+    for (const rt of root.querySelectorAll('.cs .sec .grid > .cell:only-child .rt')) {
+      if (rt.closest('.sec-header')) continue;
+      const kids = [...rt.children];
+      if (!kids.length || kids.every((k) => /^H[124]$/.test(k.tagName))) continue; // large statements stay full width
+      rt.classList.remove('rt-flow');
+      rt.classList.add('rt-measure');
+      const onlyParagraphs = kids.every((k) => k.tagName === 'P');
+      if (!onlyParagraphs) continue;
+      const narrow = rt.getBoundingClientRect().width >= MEASURE - 1 && getComputedStyle(rt).maxWidth !== 'none';
+      if (!narrow) continue;
+      const lh = parseFloat(getComputedStyle(kids[0]).lineHeight) || 29;
+      const lines = Math.round(kids.reduce((n, k) => n + k.getBoundingClientRect().height, 0) / lh);
+      if (lines >= 4) {
+        rt.classList.remove('rt-measure');
+        rt.classList.add('rt-flow');
+      }
+    }
+  }
+
+  let layoutTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(layoutTimer);
+    layoutTimer = setTimeout(() => layoutSingleColumnText(app), 150);
+  });
+
   // ---- Router ----
   function currentRoute() {
     const path = decodeURIComponent(location.hash.replace(/^#/, '')) || '/';
@@ -202,6 +231,7 @@
     document.title = page.title;
     hydrateImages(app);
     wire(app);
+    layoutSingleColumnText(app);
     if (route !== lastRoute) window.scrollTo(0, 0);
     lastRoute = route;
   }
