@@ -174,6 +174,14 @@
         burger.setAttribute('aria-expanded', String(open));
         document.body.classList.toggle('menu-open', open);
       });
+      side.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && side.classList.contains('open')) {
+          side.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('menu-open');
+          burger.focus();
+        }
+      });
     }
     for (const f of root.querySelectorAll('form.contact')) {
       f.addEventListener('submit', (e) => {
@@ -226,6 +234,22 @@
     return site.routes[path] ? path : '/';
   }
 
+  function focusPage() {
+    const target = app.querySelector('main h1, main h2') || app.querySelector('main');
+    if (!target) return;
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+
+  // The skip link must not change the hash, because the hash is the page route.
+  document.querySelector('.skip')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const main = app.querySelector('main');
+    if (!main) return;
+    main.setAttribute('tabindex', '-1');
+    main.focus();
+  });
+
   let lastRoute = null;
   function render() {
     const route = currentRoute();
@@ -237,10 +261,14 @@
     wire(app);
     layoutSingleColumnText(app);
     if (route !== lastRoute) window.scrollTo(0, 0);
+    // After moving to another page, put keyboard and screen reader focus at the top of the new content.
+    if (lastRoute !== null && route !== lastRoute) focusPage();
     lastRoute = route;
   }
 
   function start() {
+    const skip = document.querySelector('.skip');
+    if (skip) skip.hidden = false;
     window.addEventListener('hashchange', render);
     render();
   }
