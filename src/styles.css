@@ -311,22 +311,30 @@ img.enc.loaded,
 .side-social a {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 1px solid #3b454b;
-  color: #56616a;
-  transition: color 0.2s, border-color 0.2s;
+  border: 1px solid #8a979f;
+  color: #dfe4e8;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
 }
 
 .side-social a:hover {
   color: #fff;
   border-color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.side-social a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  color: #fff;
+  border-color: #fff;
 }
 
 .side-social svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .side-desc h1 {
