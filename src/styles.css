@@ -1082,25 +1082,30 @@ img.enc.loaded,
 
 /* Section titles: smaller than the page title, left-aligned, numbered, with a divider above */
 .cs .sec-header {
-  padding-top: 88px;
+  padding-top: 72px;
   padding-bottom: 28px;
-  border-top: 1px solid #e0e8ee;
 }
 
 /* Headers that sit on their own colored band keep a compact height and no divider */
 .cs .sec-header[style*='background'] {
   padding-top: 36px;
   padding-bottom: 36px;
-  border-top: 0;
 }
 
-.cs-hero-wrap + .sec-header {
+.cs .sec-header[style*='background'] .cell-title {
   border-top: 0;
-  padding-top: 72px;
+  padding-top: 0;
 }
 
 .cs .sec-header .cell-title {
   grid-column: 1 / -1;
+  border-top: 1px solid #e0e8ee;
+  padding-top: 40px;
+}
+
+.cs-hero-wrap + .sec-header .cell-title {
+  border-top: 0;
+  padding-top: 0;
 }
 
 .cs .sec-header .rt {
@@ -1144,13 +1149,24 @@ img.enc.loaded,
   line-height: 1.7;
 }
 
-.cs .rt p,
-.cs .rt li {
-  max-width: 64ch;
+/* Images that were full-bleed now sit in the same content column as everything else */
+.cs .cell.bleed {
+  margin-inline: 0;
+}
+
+/* A single column of text spans the full content width, left-aligned */
+.cs .sec .grid > .cell-column:only-child,
+.cs .sec .grid > .cell-text:only-child {
+  grid-column: 1 / -1;
+}
+
+.cs .sec .grid > .cell-column:only-child .rt,
+.cs .sec .grid > .cell-text:only-child .rt {
+  text-align: left;
 }
 
 /* Sections that hold large images sit on a pale tint, so the page alternates white and tinted */
-.cs .sec-general:has(.cell-media) {
+.cs .sec-general:has(.media.mode-small) {
   background: #f3f7fa;
   padding-top: 56px;
   padding-bottom: 56px;
@@ -1158,20 +1174,20 @@ img.enc.loaded,
 
 .related {
   text-align: left;
-  border-top: 1px solid #e0e8ee;
-  padding-top: 80px;
 }
 
 .related h3 {
   font-size: 28px;
   line-height: 1.2;
   color: #26323a;
+  border-top: 1px solid #e0e8ee;
+  padding-top: 40px;
 }
 
 @media (max-width: 860px) {
   .cs .sec-header {
-    padding-top: 56px;
-    padding-bottom: 24px;
+    padding-top: 48px;
+    padding-bottom: 20px;
   }
 
   .cs .sec-header .rt h1,
@@ -1179,8 +1195,12 @@ img.enc.loaded,
     font-size: 28px;
   }
 
-  .cs .sec-general:has(.cell-media) {
+  .cs .sec-general:has(.media.mode-small) {
     padding-top: 32px;
     padding-bottom: 32px;
+  }
+
+  .cs .sec-header .cell-title {
+    padding-top: 28px;
   }
 }
