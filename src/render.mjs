@@ -256,7 +256,7 @@ export function renderSite(data, asset, heroTone = () => 'dark-bg') {
     const body = c.sections.map((s) => renderSection(s, ctx)).join('\n');
     const related = [1, 2, 3].map((n) => projects[(i + n) % projects.length]).filter((r) => r !== c);
     const relatedHtml = related.length
-      ? `<section class="related"><h3>See More of My Work</h3><div class="related-grid">${related
+      ? `<section class="related"><h3>See more of my work</h3><div class="related-grid">${related
           .map(
             (r) => `<a class="related-card" href="#${projectRoute(r)}">
               <div class="related-img">${img(r.image?.url, { alt: r.name })}</div>
