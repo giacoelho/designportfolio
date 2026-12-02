@@ -1314,3 +1314,159 @@ main h2:focus,
     transform: none;
   }
 }
+
+/* ---------- Case study components: stat strip, findings, spec list, device band ---------- */
+.cs-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #e0e8ee;
+  border-radius: 12px;
+}
+
+.cs-stats li {
+  padding: 22px 24px;
+  border-right: 1px solid #e0e8ee;
+}
+
+.cs-stats li:last-child {
+  border-right: 0;
+}
+
+.cs-stats strong {
+  display: block;
+  font-size: 40px;
+  line-height: 1;
+  color: #26323a;
+  margin-bottom: 8px;
+}
+
+.cs-stats span {
+  font-size: 16px;
+  color: #4d5c66;
+}
+
+.cs-findings {
+  list-style: none;
+  counter-reset: finding;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #e0e8ee;
+}
+
+.cs-findings li {
+  counter-increment: finding;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e0e8ee;
+  align-items: baseline;
+}
+
+.cs-findings li::before {
+  content: counter(finding, decimal-leading-zero);
+  font-size: 14px;
+  font-weight: 700;
+  color: #5a6b76;
+}
+
+.cs-findings strong {
+  font-size: 18px;
+  color: #26323a;
+}
+
+.cs-findings span {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.cs-spec {
+  margin: 0;
+  border-top: 1px solid #e0e8ee;
+}
+
+.cs-spec > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e0e8ee;
+}
+
+.cs-spec dt {
+  font-size: 17px;
+  font-weight: 700;
+  color: #26323a;
+}
+
+.cs-spec dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.cs-swatch {
+  display: inline-flex;
+  gap: 6px;
+  vertical-align: middle;
+  margin-left: 12px;
+}
+
+.cs-swatch i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.cs-screens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  background: #26323a;
+  border-radius: 12px;
+  padding: 32px;
+}
+
+.cs-screens img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+@media (max-width: 860px) {
+  .cs-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cs-stats li:nth-child(2) {
+    border-right: 0;
+  }
+
+  .cs-stats li:nth-child(-n + 2) {
+    border-bottom: 1px solid #e0e8ee;
+  }
+
+  .cs-findings li {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 6px 12px;
+  }
+
+  .cs-findings li span {
+    grid-column: 2;
+  }
+
+  .cs-spec > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .cs-screens {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
