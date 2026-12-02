@@ -516,48 +516,6 @@
     }
   }
 
-  // InKind: pick a palette colour, see it in the app and its contrast ratio.
-  const luminance = (hex) => {
-    const c = [1, 3, 5]
-      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-      .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
-    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-  };
-  const contrast = (a, b) => {
-    const x = luminance(a);
-    const y = luminance(b);
-    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-  };
-  function wirePalette(root) {
-    for (const box of root.querySelectorAll('[data-pal]')) {
-      const phone = box.querySelector('.cs-phone');
-      const note = box.querySelector('[data-note]');
-      const buttons = [...box.querySelectorAll('.cs-pal-sw button')];
-      const pick = (b) => {
-        const hex = b.dataset.color;
-        const name = b.querySelector('span').textContent;
-        const white = contrast(hex, '#ffffff');
-        const dark = contrast(hex, '#26323a');
-        const textColor = white >= dark ? '#ffffff' : '#26323a';
-        const ratio = Math.max(white, dark);
-        const who = textColor === '#ffffff' ? 'white' : 'dark';
-        const large = ratio < 4.5 && ratio >= 3;
-        phone.style.setProperty('--a', hex);
-        phone.style.setProperty('--on', textColor);
-        phone.style.setProperty('--fs', large ? '19px' : '16px');
-        note.textContent =
-          ratio >= 4.5
-            ? `${name} ${hex} with ${who} text is ${ratio.toFixed(1)} to 1, which passes WCAG AA for body text.`
-            : large
-              ? `${name} ${hex} with ${who} text is ${ratio.toFixed(1)} to 1. It passes AA for large text and interface elements only, so it is used for large bold labels and fills, never body copy.`
-              : `${name} ${hex} with ${who} text is ${ratio.toFixed(1)} to 1, which fails AA. Do not put text on this colour.`;
-        for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
-      };
-      for (const b of buttons) b.addEventListener('click', () => pick(b));
-      pick(buttons[0]);
-    }
-  }
-
   // Buttons lean slightly toward a nearby mouse pointer.
   document.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' || reduceMotion()) return;
@@ -575,7 +533,6 @@
     enhanceReveal(root);
     buildProgress(root);
     wireDraw(root);
-    wirePalette(root);
   }
 
   // ---- Router ----
