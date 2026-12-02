@@ -1735,29 +1735,6 @@ main h2:focus,
   }
 }
 
-.view-pill {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 60;
-  padding: 9px 16px;
-  border-radius: 99px;
-  background: #26323a;
-  color: #fff;
-  font: 700 13px/1 Karla, sans-serif;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.6);
-  transition: opacity 0.2s, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.view-pill.on {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-
 /* Reading progress and section rail (case studies) */
 .cs-progress {
   position: fixed;
@@ -1860,8 +1837,7 @@ main h2:focus,
   }
 
   .cs-progress,
-  .cs-rail,
-  .view-pill {
+  .cs-rail {
     display: none;
   }
 }

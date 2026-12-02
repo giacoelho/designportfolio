@@ -277,12 +277,6 @@
     '#/inkind-mobile-for-volunteers': 'Time logging and surveys for volunteer tutors',
   };
 
-  const pill = document.createElement('div');
-  pill.className = 'view-pill';
-  pill.setAttribute('aria-hidden', 'true');
-  pill.textContent = 'View';
-  document.body.append(pill);
-
   function enhanceTiles(root) {
     for (const card of root.querySelectorAll('.related-card')) {
       const text = OUTCOMES[card.getAttribute('href')];
@@ -297,14 +291,8 @@
 
   document.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
-    const card = e.target.closest?.('.tile, .related-card');
-    if (!card) {
-      pill.classList.remove('on');
-      return;
-    }
-    pill.style.left = `${e.clientX}px`;
-    pill.style.top = `${e.clientY}px`;
-    pill.classList.add('on');
+    const card = e.target.closest?.('.tile');
+    if (!card) return;
     const img = card.querySelector('.tile-img');
     if (card.classList.contains('tile') && img && !reduceMotion()) {
       const r = card.getBoundingClientRect();
@@ -314,13 +302,11 @@
     }
   });
   document.addEventListener('pointerout', (e) => {
-    const card = e.target.closest?.('.tile, .related-card');
+    const card = e.target.closest?.('.tile');
     if (!card || card.contains(e.relatedTarget)) return;
-    pill.classList.remove('on');
     const img = card.querySelector('.tile-img');
     if (img) img.style.transform = '';
   });
-  window.addEventListener('scroll', () => pill.classList.remove('on'), { passive: true });
 
   // Numbers count up once, when they scroll into view. The real value stays in the text for assistive tech.
   const countIO = new IntersectionObserver(
