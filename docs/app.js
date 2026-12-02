@@ -284,7 +284,7 @@
   document.body.append(pill);
 
   function enhanceTiles(root) {
-    for (const card of root.querySelectorAll('.tile, .related-card')) {
+    for (const card of root.querySelectorAll('.related-card')) {
       const text = OUTCOMES[card.getAttribute('href')];
       const holder = card.querySelector('.tile-img, .related-img');
       if (!text || !holder || holder.querySelector('.tile-out')) continue;
@@ -527,8 +527,30 @@
     }
   });
 
+  // Landing page: filter the project grid by category.
+  function wireFilters(root) {
+    for (const group of root.querySelectorAll('[data-filters]')) {
+      const tiles = [...root.querySelectorAll('.tile[data-tags]')];
+      const status = root.querySelector('[data-count]');
+      for (const b of group.querySelectorAll('button')) {
+        b.addEventListener('click', () => {
+          for (const o of group.querySelectorAll('button')) o.setAttribute('aria-pressed', String(o === b));
+          const f = b.dataset.filter;
+          let shown = 0;
+          for (const t of tiles) {
+            const match = f === 'all' || t.dataset.tags.split(' ').includes(f);
+            t.hidden = !match;
+            if (match) shown++;
+          }
+          if (status) status.textContent = `Showing ${shown} of ${tiles.length} projects`;
+        });
+      }
+    }
+  }
+
   function enhance(root) {
     enhanceTiles(root);
+    wireFilters(root);
     enhanceCounters(root);
     enhanceReveal(root);
     buildProgress(root);
