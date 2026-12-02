@@ -2480,7 +2480,7 @@ main h2:focus,
   font-size: 15px;
 }
 
-.ab-last {
+.pf-main .cs-tiles:last-child {
   margin-bottom: 80px;
 }
 
