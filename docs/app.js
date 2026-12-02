@@ -200,7 +200,7 @@
   const MEASURE = 560;
   function layoutSingleColumnText(root) {
     for (const rt of root.querySelectorAll('.cs .sec .grid > .cell:only-child .rt')) {
-      if (rt.closest('.sec-header')) continue;
+      if (rt.closest('.sec-header') || rt.closest('figcaption')) continue;
       const kids = [...rt.children];
       if (!kids.length || kids.every((k) => /^H[124]$/.test(k.tagName))) continue; // large statements stay full width
       rt.classList.remove('rt-flow');

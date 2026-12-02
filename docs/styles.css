@@ -1470,3 +1470,14 @@ main h2:focus,
     padding: 20px;
   }
 }
+
+/* Image captions are always centered under their image */
+.cs .sec .grid > .cell:only-child figcaption.rt,
+.cs .media figcaption.rt {
+  max-width: none;
+  text-align: center;
+}
+
+.cs .media figcaption.rt p {
+  text-align: center;
+}
