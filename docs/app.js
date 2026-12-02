@@ -195,26 +195,30 @@
     }
   }
 
-  // Single-column text: keep it to a readable measure. If it runs to four or more lines at that
-  // measure, flow it into two balanced columns instead (never fewer than two lines per column).
+  // Single-column text. Measure it at a narrow column (560px). Six or more lines there means there is
+  // enough to balance across two columns (at least three lines each); anything shorter stays in one
+  // wider column (760px) so it never breaks into a two-line stub.
   const MEASURE = 560;
+  const MIN_FLOW_LINES = 6;
   function layoutSingleColumnText(root) {
     for (const rt of root.querySelectorAll('.cs .sec .grid > .cell:only-child .rt')) {
       if (rt.closest('.sec-header') || rt.closest('figcaption')) continue;
       const kids = [...rt.children];
       if (!kids.length || kids.every((k) => /^H[124]$/.test(k.tagName))) continue; // large statements stay full width
-      rt.classList.remove('rt-flow');
-      rt.classList.add('rt-measure');
-      const onlyParagraphs = kids.every((k) => k.tagName === 'P');
-      if (!onlyParagraphs) continue;
-      const narrow = rt.getBoundingClientRect().width >= MEASURE - 1 && getComputedStyle(rt).maxWidth !== 'none';
-      if (!narrow) continue;
-      const lh = parseFloat(getComputedStyle(kids[0]).lineHeight) || 29;
-      const lines = Math.round(kids.reduce((n, k) => n + k.getBoundingClientRect().height, 0) / lh);
-      if (lines >= 4) {
-        rt.classList.remove('rt-measure');
-        rt.classList.add('rt-flow');
+      rt.classList.remove('rt-flow', 'rt-measure');
+      // A small heading may lead the paragraphs; it spans both columns when the text flows.
+      const paras = kids.filter((k) => k.tagName === 'P');
+      const others = kids.filter((k) => k.tagName !== 'P');
+      if (!paras.length || !others.every((k) => /^H[34]$/.test(k.tagName))) {
+        rt.classList.add('rt-measure');
+        continue;
       }
+      rt.classList.add('rt-probe');
+      const wide = rt.getBoundingClientRect().width >= MEASURE - 1;
+      const lh = parseFloat(getComputedStyle(paras[0]).lineHeight) || 29;
+      const lines = Math.round(paras.reduce((n, k) => n + k.getBoundingClientRect().height, 0) / lh);
+      rt.classList.remove('rt-probe');
+      rt.classList.add(wide && lines >= MIN_FLOW_LINES ? 'rt-flow' : 'rt-measure');
     }
   }
 
@@ -260,6 +264,9 @@
     hydrateImages(app);
     wire(app);
     layoutSingleColumnText(app);
+    // Fonts may still be loading on a first visit, which changes line counts: measure again.
+    relayout();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
     if (route !== lastRoute) window.scrollTo(0, 0);
     // After moving to another page, put keyboard and screen reader focus at the top of the new content.
     if (lastRoute !== null && route !== lastRoute) focusPage();

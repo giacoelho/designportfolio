@@ -1217,13 +1217,22 @@ img.enc.loaded,
 }
 
 /* Single-column text: a narrow readable measure, or two balanced columns when it runs long */
-.cs .rt-measure {
+.cs .rt-probe {
   max-width: 560px;
+}
+
+.cs .rt-measure {
+  max-width: 760px;
 }
 
 .cs .rt-flow {
   column-count: 2;
   column-gap: 64px;
+}
+
+.cs .rt-flow > h3,
+.cs .rt-flow > h4 {
+  column-span: all;
 }
 
 .cs .rt-flow p {
@@ -1232,6 +1241,7 @@ img.enc.loaded,
 }
 
 @media (max-width: 760px) {
+  .cs .rt-probe,
   .cs .rt-measure {
     max-width: none;
   }
