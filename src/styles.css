@@ -1569,3 +1569,28 @@ main h2:focus,
     border-bottom: 0;
   }
 }
+
+/* Takeaway callout: a short conclusion with its own role */
+.cs-takeaway {
+  max-width: 760px;
+  margin: 0;
+  padding: 4px 0 4px 24px;
+  border-left: 4px solid #3f6f8c;
+}
+
+.cs-takeaway .cs-takeaway-label {
+  margin: 0 0 4px;
+  font-family: Karla, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: #3f6f8c;
+}
+
+.cs-takeaway p:last-child {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+}
