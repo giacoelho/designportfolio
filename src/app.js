@@ -304,7 +304,7 @@
     '#/ai-coinbase': '3 weeks, 7 AI tools, one daily game',
     '#/github-for-nonprofits': '45% fewer support tickets',
     '#/github-for-good-first-issue': 'Open-source projects matched by skill and impact',
-    '#/uscis-design-system': 'One design system across 14 teams',
+    '#/uscis-design-system': '40% less development time for new features, across 14 teams',
     '#/uscis-product-design': '50% less design-to-development time',
     '#/inkind-mobile-for-volunteers': 'Time logging and surveys for volunteer tutors',
   };
