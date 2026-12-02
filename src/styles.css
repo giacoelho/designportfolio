@@ -1626,3 +1626,511 @@ main h2:focus,
   white-space: nowrap;
   border: 0;
 }
+
+/* ================= Delight and interaction ================= */
+.btn,
+.gate-row button {
+  transition: filter 0.2s, transform 0.15s;
+}
+
+.btn:active,
+.gate-row button:active {
+  transform: scale(0.97);
+}
+
+/* Password gate: lock opens on success, form shakes on a wrong password */
+.gate-lock {
+  position: relative;
+  transition: background 0.3s, color 0.3s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gate-lock svg {
+  overflow: visible;
+}
+
+.gate-shackle {
+  transform-origin: 16px 10px;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.gate-lock.open {
+  background: #1f7a4a;
+  color: #fff;
+  transform: scale(1.12);
+}
+
+.gate-lock.open .gate-shackle {
+  transform: translateY(-2px) rotate(-28deg);
+}
+
+.gate-form.shake {
+  animation: gate-shake 0.45s;
+}
+
+@keyframes gate-shake {
+  20%,
+  60% {
+    transform: translateX(-9px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(9px);
+  }
+}
+
+.gate-conf {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Project tiles: outcome reveal, tilt, light, cursor label */
+.tile-img,
+.related-img {
+  position: relative;
+}
+
+.tile-img {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
+  will-change: transform;
+}
+
+.tile:hover .tile-img,
+.tile:focus-visible .tile-img {
+  box-shadow: 0 18px 40px rgba(38, 50, 58, 0.22);
+}
+
+.tile-out {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 18px;
+  background: linear-gradient(rgba(20, 28, 34, 0), rgba(20, 28, 34, 0.92) 55%);
+  color: #fff;
+  font: 600 16px/1.35 var(--body);
+  text-align: left;
+  transform: translateY(101%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.tile:hover .tile-out,
+.tile:focus-visible .tile-out,
+.related-card:hover .tile-out,
+.related-card:focus-visible .tile-out {
+  transform: none;
+}
+
+@media (hover: none) {
+  .tile-out {
+    transform: none;
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+}
+
+.view-pill {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: #26323a;
+  color: #fff;
+  font: 700 13px/1 Karla, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: opacity 0.2s, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.view-pill.on {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Reading progress and section rail (case studies) */
+.cs-progress {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 39;
+  pointer-events: none;
+}
+
+.cs-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #3f6f8c;
+}
+
+.cs-rail {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .cs-rail {
+    position: fixed;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cs-rail button {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .cs-rail button i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid #5d6d78;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .cs-rail button[aria-current='true'] i {
+    background: #26323a;
+    border-color: #26323a;
+    transform: scale(1.35);
+  }
+
+  .cs-rail button span {
+    position: absolute;
+    right: 34px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #26323a;
+    color: #fff;
+    font: 600 14px/1.2 var(--body);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .cs-rail button:hover span,
+  .cs-rail button:focus-visible span {
+    opacity: 1;
+  }
+}
+
+/* Sections ease in as they arrive */
+.cs .sec.rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cs .sec.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .cs .sec.rv {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cs-progress,
+  .cs-rail,
+  .view-pill {
+    display: none;
+  }
+}
+
+/* Live-site link arrow nudge */
+.cs-link span[aria-hidden='true'] {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cs-link:hover span[aria-hidden='true'],
+.cs-link:focus-visible span[aria-hidden='true'] {
+  transform: translate(3px, -3px);
+}
+
+/* Shared small buttons for the interactive bands */
+.cs-btn {
+  font: 700 15px/1.2 var(--body);
+  padding: 9px 16px;
+  border: 1.5px solid #26323a;
+  border-radius: 8px;
+  background: #fff;
+  color: #26323a;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.cs-btn:hover {
+  background: #26323a;
+  color: #fff;
+}
+
+.cs-btn:active {
+  transform: scale(0.96);
+}
+
+.cs-btn.primary {
+  background: #26323a;
+  color: #fff;
+}
+
+.cs-btn.primary:hover {
+  background: #3b4a54;
+}
+
+.cs-band-head h3 {
+  margin: 0 0 6px;
+}
+
+.cs-band-head p {
+  margin: 0 0 20px;
+  max-width: 620px;
+}
+
+/* Coinbase: draw and get roasted */
+.cs-draw {
+  background: #f3f7fa;
+  border-radius: 14px;
+  padding: 32px;
+}
+
+.cs-draw-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+}
+
+.cs-draw canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #fff radial-gradient(#dde6ec 1px, transparent 1px) 0 0 / 20px 20px;
+  border: 2px solid #26323a;
+  border-radius: 12px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.cs-draw-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.cs-draw-pens {
+  display: flex;
+  gap: 8px;
+  margin-right: auto;
+}
+
+.cs-draw-pens button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #5d6d78;
+  cursor: pointer;
+}
+
+.cs-draw-pens button[aria-pressed='true'] {
+  box-shadow: 0 0 0 4px #26323a;
+}
+
+.cs-draw-out {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 22px;
+  min-height: 150px;
+}
+
+.cs-draw-label {
+  margin: 0 0 6px;
+  font: 700 12px/1.4 Karla, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a5a65;
+}
+
+.cs-draw-quote {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.cs-draw-quote.pop {
+  animation: cs-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes cs-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+/* InKind: palette playground */
+.cs-pal {
+  background: #f3f7fa;
+  border-radius: 14px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 32px;
+  align-items: center;
+}
+
+.cs-pal-sw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 14px;
+}
+
+.cs-pal-sw button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: 600 15px/1.2 var(--body);
+  color: #26323a;
+}
+
+.cs-pal-sw button i {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #5d6d78;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cs-pal-sw button:hover i {
+  transform: scale(1.1);
+}
+
+.cs-pal-sw button[aria-pressed='true'] i {
+  box-shadow: 0 0 0 4px #26323a;
+}
+
+.cs-pal-note {
+  margin: 0;
+  max-width: 520px;
+  font-size: 16px;
+}
+
+.cs-phone {
+  --a: #6d43ba;
+  --on: #fff;
+  --fs: 16px;
+  width: 280px;
+  margin: 0 auto;
+  padding: 18px 16px 22px;
+  background: #fff;
+  border: 8px solid #26323a;
+  border-radius: 30px;
+}
+
+.cs-phone-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.cs-phone-hd {
+  display: flex;
+  align-items: flex-end;
+  height: 90px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--a);
+  color: var(--on);
+  font-weight: 700;
+  transition: background 0.3s, color 0.3s;
+}
+
+.cs-phone-bars {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.cs-phone-bars i {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--a);
+  opacity: 0.25;
+  transition: background 0.3s;
+}
+
+.cs-phone-bars i:first-child {
+  opacity: 1;
+}
+
+.cs-phone-cta {
+  display: block;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--a);
+  color: var(--on);
+  font-weight: 700;
+  font-size: var(--fs);
+  text-align: center;
+  transition: background 0.3s, color 0.3s;
+}
+
+@media (max-width: 860px) {
+  .cs-draw-grid,
+  .cs-pal {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-draw,
+  .cs-pal {
+    padding: 22px 18px;
+  }
+
+  .cs-draw canvas {
+    aspect-ratio: 4 / 3;
+    max-height: 260px;
+  }
+}
