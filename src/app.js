@@ -222,9 +222,41 @@
         e.preventDefault();
         const d = new FormData(f);
         const { email, greeting, signoff } = f.dataset;
-        const subject = `Portfolio inquiry from ${d.get('name')}`;
+        const topic = d.get('topic');
+        const subject = `${topic ? `${topic}: ` : ''}Portfolio inquiry from ${d.get('name')}`;
         const body = `${greeting}\n\n${d.get('message')}\n\n${signoff}\n${d.get('name')}\n${d.get('email')}`;
         window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+    }
+    // Copy the direct email address.
+    for (const b of root.querySelectorAll('[data-copy]')) {
+      const status = b.parentElement.querySelector('[data-copied]');
+      b.addEventListener('click', async () => {
+        const text = b.dataset.copy;
+        let ok = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.append(ta);
+          ta.select();
+          try {
+            ok = document.execCommand('copy');
+          } catch {}
+          ta.remove();
+        }
+        const label = b.dataset.label || b.textContent;
+        b.dataset.label = label;
+        b.textContent = ok ? 'Copied' : 'Copy failed';
+        if (status) status.textContent = ok ? 'Email address copied' : 'Could not copy. Select the address to copy it.';
+        setTimeout(() => {
+          b.textContent = label;
+          if (status) status.textContent = '';
+        }, 2200);
       });
     }
   }

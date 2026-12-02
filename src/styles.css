@@ -462,44 +462,117 @@ img.enc.loaded,
   letter-spacing: 0.01em;
 }
 
-/* Contact form */
-.contact {
-  max-width: 440px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 22px;
-  font-size: 15px;
+/* Contact page */
+.ct-head {
+  padding: 56px 0 8px;
 }
 
-.contact-greeting {
-  margin: 0 0 4px;
+.ct-title {
+  margin: 0 0 12px;
+  font: 500 clamp(32px, 3.4vw, 44px) / 1.15 var(--heading);
+}
+
+.ct-lead {
+  max-width: 560px;
+  margin: 0 0 28px;
+  font: 500 clamp(20px, 2vw, 24px) / 1.4 var(--heading);
+}
+
+.contact {
+  max-width: 560px;
+  margin: 0 0 80px;
+  font-size: 16px;
+}
+
+.contact .ct-field {
+  margin: 0 0 18px;
 }
 
 .contact label {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: block;
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 15.5px;
 }
 
 .contact input,
+.contact textarea,
+.contact select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #7d8a94;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font: 16px var(--body);
+}
+
 .contact textarea {
-  font: 15px var(--body);
-  padding: 13px 15px;
-  border: 1px solid #212329;
-  border-radius: 6px;
+  min-height: 150px;
   resize: vertical;
 }
 
-.contact .btn {
-  align-self: flex-start;
+.contact select {
+  appearance: none;
+  padding-right: 40px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2326323a' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center;
 }
 
-.contact-note {
-  margin: 0;
-  font-size: 14px;
-  color: #666;
+.contact input:focus-visible,
+.contact textarea:focus-visible,
+.contact select:focus-visible {
+  outline: 3px solid #0b5fff;
+  outline-offset: 1px;
+  border-color: #0b5fff;
+}
+
+.contact .ct-send {
+  display: inline-block;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #26323a;
+  color: #fff;
+  font: 600 16px/1.2 var(--body);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.contact .ct-send:hover {
+  background: #3b4a54;
+}
+
+.contact .ct-send:active {
+  transform: scale(0.97);
+}
+
+.ct-note {
+  margin: 18px 0 0;
+  color: #4a5a65;
+  font-size: 15.5px;
+}
+
+.ct-note a {
+  color: #26323a;
+  font-weight: 600;
+}
+
+.ct-copy {
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #26323a;
+  font: 600 15.5px var(--body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .ct-head {
+    padding-top: 32px;
+  }
 }
 
 /* ---------- Case studies ---------- */
