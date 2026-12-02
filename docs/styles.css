@@ -1481,3 +1481,38 @@ main h2:focus,
 .cs .media figcaption.rt p {
   text-align: center;
 }
+
+/* Three-up stat strip and single-result column */
+.cs-stats.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cs-result strong {
+  display: block;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #26323a;
+  margin: 4px 0 12px;
+}
+
+.cs-result span {
+  display: block;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .cs-stats.three {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-stats.three li {
+    border-right: 0;
+    border-bottom: 1px solid #e0e8ee;
+  }
+
+  .cs-stats.three li:last-child {
+    border-bottom: 0;
+  }
+}
