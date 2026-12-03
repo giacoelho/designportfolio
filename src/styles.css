@@ -792,10 +792,16 @@ img.enc.loaded,
 .related-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: 0 32px;
 }
 
+/* Cards share three rows (image, title, meta) so a title that wraps
+   does not push its neighbours' meta lines out of line. */
 .related-card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
   color: inherit;
   text-decoration: none;
 }
@@ -818,6 +824,7 @@ img.enc.loaded,
 }
 
 .related-card h3 {
+  text-wrap: balance;
   font-size: 20px;
   line-height: 1.3;
   font-weight: 600;
@@ -1064,6 +1071,11 @@ img.enc.loaded,
     gap: 40px;
   }
 
+  .related-card {
+    display: block;
+    grid-row: auto;
+  }
+
   .gate-form {
     margin-top: 90px;
   }
@@ -1097,6 +1109,7 @@ img.enc.loaded,
 }
 
 .cs-hero-title {
+  text-wrap: balance;
   margin: 0 0 18px;
   font-family: inherit;
   font-size: clamp(36px, 4.6vw, 60px);
@@ -2140,6 +2153,7 @@ main h2:focus,
 }
 
 .home-feat h3 {
+  text-wrap: balance;
   margin: 6px 0 10px;
   font: 500 28px/1.2 var(--heading);
 }
