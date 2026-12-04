@@ -298,20 +298,10 @@
   // Line counts depend on the web font, so measure again once it has loaded.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 
-  // ---- Delight: tiles, counters, progress, reveal, draw and palette ----
-  const OUTCOMES = {
-    '#/ai-first-open-source-design-system': '29 Web Components, free and open source',
-    '#/ai-coinbase': '3 weeks, 7 AI tools, one daily game',
-    '#/github-for-nonprofits': '45% fewer support tickets',
-    '#/github-for-good-first-issue': 'Open-source projects matched by skill and impact',
-    '#/uscis-design-system': '40% less development time for new features, across 14 teams',
-    '#/uscis-product-design': '50% less design-to-development time',
-    '#/inkind-mobile-for-volunteers': 'Time logging and surveys for volunteer tutors',
-  };
-
+  // ---- Delight: tiles, counters, progress, reveal and draw ----
   function enhanceTiles(root) {
     for (const card of root.querySelectorAll('.related-card')) {
-      const text = OUTCOMES[card.getAttribute('href')];
+      const text = card.dataset.outcome;
       const holder = card.querySelector('.tile-img, .related-img');
       if (!text || !holder || holder.querySelector('.tile-out')) continue;
       const out = document.createElement('span');
@@ -462,7 +452,7 @@
     { passive: true },
   );
 
-  // Coinbase: draw something, get roasted.
+  // Draw something, get roasted.
   const ROASTS = [
     'Is it a cat? A potato? A tax form? We are going with potato.',
     'Bold use of negative space. Mostly negative.',
